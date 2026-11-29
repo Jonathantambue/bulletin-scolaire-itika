@@ -1,0 +1,15 @@
+# Fichiers temporaires
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Fichiers de configuration sensibles
+.env
+.env.*
+config.local.php
+
+# Sauvegardes
+*.bak
+*.backup
+*.sql

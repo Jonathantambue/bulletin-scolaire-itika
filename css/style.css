@@ -1,0 +1,136 @@
+/* ==========================================================================
+   1. DESIGN GÉNÉRAL DE L'APPLICATION (MODE COMPTEUR & SIDEBAR)
+   ========================================================================== */
+:root {
+    --primary-color: #0d6efd;
+    --dark-sidebar: #212529;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+}
+
+/* Sidebar de navigation */
+.sidebar {
+    min-height: 100vh;
+    background-color: var(--dark-sidebar);
+    color: #fff;
+    transition: all 0.3s;
+}
+
+.sidebar .nav-link {
+    color: #rgba(255,255,255,0.75);
+    border-radius: 4px;
+    margin: 5px 10px;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    color: #fff;
+    background-color: var(--primary-color);
+}
+
+/* Cartes du Tableau de bord */
+.card-counter {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    border-radius: 10px;
+    padding: 20px;
+    color: #fff;
+}
+
+/* Grille d'encodage des notes */
+.table-encodage input[type="number"] {
+    width: 65px;
+    text-align: center;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.table-encodage input[type="number"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.5);
+}
+
+/* ==========================================================================
+   2. CONFIGURATION DU BULLETIN POUR L'ÉCRAN (PRÉVISUALISATION)
+   ========================================================================== */
+.bulletin-container {
+    background: #fff;
+    width: 21cm;
+    min-height: 29.7cm; /* Format A4 vertical */
+    margin: 20px auto;
+    padding: 1.5cm;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Tableau officiel du bulletin */
+.table-bulletin {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.table-bulletin th, .table-bulletin td {
+    border: 1px solid #000 !important; /* Bordures noires épaisses officielles */
+    padding: 4px 6px;
+    vertical-align: middle;
+}
+
+.table-bulletin th {
+    background-color: #f2f2f2 !important;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* En-tête officiel du bulletin */
+.bulletin-header {
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.bulletin-logo {
+    max-height: 80px;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   3. RÈGLES STRICTES POUR L'IMPRESSION PHYSIQUE (PAPIER A4)
+   ========================================================================== */
+@media print {
+    /* Cacher tout ce qui n'est pas le bulletin (menus, boutons, barre du navigateur) */
+    body *, .sidebar, .btn, header, nav, .no-print {
+        display: none !important;
+    }
+    
+    /* Afficher uniquement le conteneur du bulletin */
+    .bulletin-container, .bulletin-container * {
+        display: block !important;
+        visibility: visible;
+    }
+
+    .bulletin-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 21cm;
+        height: 29.7cm;
+        margin: 0 !important;
+        padding: 1cm !important;
+        box-shadow: none !important;
+        page-break-after: always; /* Forcer le saut de page si plusieurs bulletins */
+    }
+
+    /* Conserver les couleurs d'arrière-plan légères lors de l'impression */
+    th {
+        background-color: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
